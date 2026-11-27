@@ -97,6 +97,6 @@ namespace Immutable {
     val keyIndex = map.findIndex { case (k, _v) => k.genericEquals(key) }
     try {
       Some(map.get(keyIndex).second)
-    } with Exception[OutOfBounds] { def raise(_, _) = None() }
+    } with throw[OutOfBounds] { _ => None() }
   }
 }
